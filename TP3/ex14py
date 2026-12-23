@@ -1,0 +1,9 @@
+chaine = input("Donner une chaine : ")
+
+resultat = ""
+
+for caractere in chaine:
+    if caractere not in resultat:
+        resultat += caractere
+
+print("Caractères uniques :", resultat)
