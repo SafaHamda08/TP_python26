@@ -1,0 +1,280 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{a4paper, margin=2.5cm}
+
+\begin{document}
+
+% ============================================================
+% PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+    \centering
+    % Logo en haut
+    \includegraphics[width=0.9\textwidth]{Logo_ENTAL.png}\\[1.5cm]
+    
+    {\large Filière : Deux Années Préparatoires au Cycle Ingénieur}\\[1.5cm]
+    
+    \rule{\linewidth}{0.5mm}\\[0.4cm]
+    {\Huge \textbf{Warehouse Inventory Management System}}\\[0.2cm]
+    \rule{\linewidth}{0.5mm}\\[1.5cm]
+    
+    {\Large \textbf{Module :} Algorithmique et Programmation Python}\\[0.5cm]
+    {\large \textbf{Groupe 11}}\\[1.5cm]
+    
+    \begin{flushleft} \large
+        \textbf{Réalisé par :}\\
+        Safa Hamda\\
+        Fatima ezzahra el ghrabi\\
+        ilyass el ghazili\\
+
+    \end{flushleft}
+    
+    \vfill
+    {\large \textbf{Année universitaire :} 2026-2027}
+\end{titlepage}
+
+% ============================================================
+% REMERCIEMENTS
+% ============================================================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous tenons à exprimer nos sincères remerciements à notre professeur pour son accompagnement, ses conseils et ses orientations tout au long de la réalisation de ce projet.
+
+Nous remercions également l'ensemble des personnes qui ont contribué, de près ou de loin, à la réalisation de ce travail.
+
+Enfin, nous remercions les membres de notre groupe pour leur collaboration, leur engagement et leurs efforts qui ont permis de mener à bien ce projet.
+
+\begin{flushright}
+    \textit{Notre équipe}
+\end{flushright}
+
+% ============================================================
+% RÉSUMÉ
+% ============================================================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce projet, intitulé « Warehouse Inventory Management System », a pour objectif de concevoir et de développer une application en Python permettant de suivre les articles stockés dans un entrepôt, leurs emplacements et les quantités disponibles.
+
+L'application permet d'assurer la gestion complète du stock, notamment l'ajout, la suppression, la recherche et la modification des quantités d'articles, tout en signalant ceux qui doivent être réapprovisionnés.
+
+Le système permet également d'effectuer des opérations d'analyse statistique, telles que l'affichage de la catégorie contenant le plus grand nombre d'articles.
+
+Ce projet repose sur la programmation modulaire en Python, en utilisant les listes, les dictionnaires, les fonctions, les boucles, les conditions et la manipulation d'un fichier texte (\texttt{warehouse.txt}) pour assurer la sauvegarde et le chargement des données.
+
+\vspace{1cm}
+\noindent\textbf{Mots-clés :} Python, Algorithmique, Programmation modulaire, Structures de données, Gestion de stock, Fichiers texte.
+
+% ============================================================
+% TABLE DES MATIÈRES
+% ============================================================
+\tableofcontents
+\clearpage
+
+% ============================================================
+% CHAPITRE 1 : LE PROJET
+% ============================================================
+\chapter{Projet Warehouse Inventory Management System}
+
+\section{Introduction et contexte du projet}
+Dans le cadre du module d'Algorithmique et Programmation Python, un entrepôt souhaite suivre les articles stockés, leurs emplacements et les quantités disponibles. Ce projet consiste donc à développer une application modulaire intitulée « Warehouse Inventory Management System ».
+
+Le projet est organisé autour de quatre modules Python et d'un fichier de sauvegarde :
+\begin{itemize}
+    \item \texttt{data.py} : contient la structure des données (\texttt{item}, \texttt{items}).
+    \item \texttt{managment.py} : gère l'ajout, la suppression et la mise à jour du stock.
+    \item \texttt{display.py} : assure la recherche, l'affichage et les statistiques.
+    \item \texttt{main.py} : propose le menu interactif principal (\texttt{display\_menu()}, \texttt{main()}).
+    \item \texttt{warehouse.txt} : assure la persistance des données.
+\end{itemize}
+
+\section{Structure des données (\texttt{data.py})}
+Pour organiser et gérer les informations relatives à l'entrepôt, nous avons utilisé une liste principale (\texttt{items}) dans laquelle chaque enregistrement est représenté par un dictionnaire (\texttt{item}).
+
+\subsection{Description des champs}
+Chaque article de l'entrepôt est représenté par les champs suivants :
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Champ} & \textbf{Type} & \textbf{Description} \\ \hline
+        \texttt{item\_code} & \texttt{str / int} & Code article unique. \\ \hline
+        \texttt{name} & \texttt{str} & Désignation de l'article. \\ \hline
+        \texttt{category} & \texttt{str} & Catégorie de l'article. \\ \hline
+        \texttt{location} & \texttt{str} & Emplacement dans l'entrepôt. \\ \hline
+        \texttt{quantity} & \texttt{int} & Quantité en stock. \\ \hline
+        \texttt{minimum\_level} & \texttt{int} & Seuil minimal avant réapprovisionnement. \\ \hline
+    \end{tabular}
+    \caption{Description des champs d'un article (\texttt{data.py})}
+\end{table}
+
+\subsection{Représentation en Python}
+La liste principale est remplie par les enregistrements stockés dans le fichier \texttt{warehouse.txt}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{data_code.png}
+    \caption{Structure des données dans le fichier \texttt{data.py}}
+\end{figure}
+
+\section{Gestion des données (\texttt{managment.py})}
+Le module \texttt{managment.py} regroupe les fonctions permettant de manipuler la liste principale \texttt{items}.
+
+\subsection{Ajout d'un article : \texttt{add\_item(item)}}
+Cette fonction permet d'enregistrer un nouvel article en vérifiant que son code (\texttt{item\_code}) est unique.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{add_code.png}
+    \caption{Code de la fonction \texttt{add\_item(item)}}
+\end{figure}
+
+\subsection{Suppression d'un article : \texttt{delete\_item(item\_code)}}
+Cette fonction permet de supprimer un article existant à partir de son code unique.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{delete_code.png}
+    \caption{Code de la fonction \texttt{delete\_item(item\_code)}}
+\end{figure}
+
+\subsection{Modification du stock : \texttt{update\_stock(item\_code, change)}}
+Cette fonction permet de modifier la quantité en stock d'un article tout en empêchant l'obtention d'une valeur négative.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{update_code.png}
+    \caption{Code de la fonction \texttt{update\_stock(item\_code, change)}}
+\end{figure}
+
+\section{Recherche, affichage et statistiques (\texttt{display.py})}
+Le module \texttt{display.py} est dédié à la consultation des données et au calcul statistique.
+
+\subsection{Recherche d'un article : \texttt{search\_item(item\_code)}}
+Permet de rechercher et d'afficher un article à partir de son code.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{search_code.png}
+    \caption{Code de la fonction \texttt{search\_item(item\_code)}}
+\end{figure}
+
+\subsection{Articles à réapprovisionner : \texttt{display\_low\_stock()}}
+Affiche les articles dont la quantité en stock est inférieure ou égale au seuil minimal (\texttt{minimum\_level}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{low_stock_code.png}
+    \caption{Code de la fonction \texttt{display\_low\_stock()}}
+\end{figure}
+
+\subsection{Affichage de tous les articles : \texttt{display\_items()}}
+Affiche l'ensemble des articles actuellement enregistrés dans la liste \texttt{items}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{display_code.png}
+    \caption{Code de la fonction \texttt{display\_items()}}
+\end{figure}
+
+\subsection{Statistique : \texttt{display\_top\_category()}}
+Affiche la catégorie contenant le plus grand nombre d'articles dans l'entrepôt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{stats_code.png}
+    \caption{Code de la fonction \texttt{display\_top\_category()}}
+\end{figure}
+
+\section{Menu principal (\texttt{main.py})}
+Le fichier \texttt{main.py} définit les fonctions \texttt{display\_menu()} et \texttt{main()} pour assurer l'interaction avec l'utilisateur.
+
+\subsection{Présentation du menu}
+Le menu principal propose les opérations suivantes :
+\begin{itemize}
+    \item 1. Ajouter un article
+    \item 2. Supprimer un article
+    \item 3. Rechercher un article
+    \item 4. Afficher les articles à réapprovisionner
+    \item 5. Afficher tous les articles
+    \item 6. Modifier le stock
+    \item 7. Afficher la catégorie la plus représentée
+    \item 0. Quitter
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{menu_code.png}
+    \caption{Code du menu principal dans \texttt{main.py}}
+\end{figure}
+
+\subsection{Fonctionnement du menu}
+Chaque choix appelle la fonction correspondante importée depuis \texttt{managment.py} ou \texttt{display.py}. Le programme boucle jusqu'au choix \texttt{0}, qui sauvegarde les données de la liste dans le fichier \texttt{warehouse.txt}.
+
+\section{Gestion du fichier texte (\texttt{warehouse.txt})}
+
+\subsection{Sauvegarde des données}
+Lorsque l'utilisateur choisit l'option \texttt{0. Quitter}, les données de la liste sont sauvegardées dans \texttt{warehouse.txt}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{save_code.png}
+    \caption{Code de sauvegarde des données dans \texttt{warehouse.txt}}
+\end{figure}
+
+\section{Tests et validation}
+\subsection{Tableau des tests fonctionnels}
+Conformément au cahier des charges, nous avons effectué les tests suivants :
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|p{4.5cm}|p{6.5cm}|p{3.5cm}|}
+        \hline
+        \textbf{Test} & \textbf{Description} & \textbf{Résultat attendu} \\ \hline
+        Ajout multiple & Ajouter plusieurs enregistrements et vérifier leur présence. & Articles ajoutés. \\ \hline
+        Doublon d'ID & Tenter d'ajouter un identifiant déjà utilisé. & Ajout refusé. \\ \hline
+        Suppression & Supprimer un article existant puis un identifiant inexistant. & Gestion correcte. \\ \hline
+        Recherche & Rechercher un article existant puis un identifiant inexistant. & Affichage conforme. \\ \hline
+        Modification & Tester la mise à jour avec une valeur valide et une valeur invalide. & Stock négatif bloqué. \\ \hline
+        Statistiques & Vérifier le résultat de la statistique principale et par catégorie. & Résultat exact. \\ \hline
+        Liste vide & Tester l'affichage avec une liste vide. & Message approprié. \\ \hline
+    \end{tabular}
+    \caption{Tableau des tests et validation}
+\end{table}
+
+\subsection{Captures d'exécution}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{test_add.png}
+    \caption{Test d'ajout d'un article}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{test_search.png}
+    \caption{Test de recherche d'un article}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{test_delete.png}
+    \caption{Test de suppression d'un article}
+\end{figure}
+
+\section{Conclusion}
+Ce projet nous a permis de concevoir et de développer une application modulaire complète en Python répondant aux besoins de gestion d'un entrepôt (\textit{Warehouse Inventory Management System}).
+
+Nous avons pu mettre en pratique les notions essentielles de programmation : listes, dictionnaires, fonctions, programmation modulaire, validation des entrées et persistance des données via le fichier \texttt{warehouse.txt}.
+
+\end{document}
