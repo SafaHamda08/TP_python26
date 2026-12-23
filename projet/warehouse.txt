@@ -1,0 +1,4 @@
+101 laptop electronics A1 10 3
+102 mouse accessories B2 2 5
+103 keyboard accessories B3 15 4
+104 chips food c1 25 5
