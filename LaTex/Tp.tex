@@ -1,0 +1,1456 @@
+\documentclass[12pt, a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\begin{document}
+\begin{titlepage} % permet de créer une page de garde
+
+\begin{center}
+
+% Logo de l'établissement
+\includegraphics[width=9cm]{Logo_ENTAL.png}
+
+% Ligne horizontale
+\textcolor{blue} {\rule{0.9\textwidth}{0.5pt}}
+
+\vspace{1.5cm} % espace vertical
+
+{\Large \textbf{École Nationale de
+Technologie Avancée de Laâyoune}}
+
+\vspace{0.5cm}
+
+{\large Filière : Deux Années Préparatoires au Cycle Ingénieur}
+
+\vspace{3.5cm}
+
+{\Huge \textbf{Travaux Pratiques et Projet}}
+
+\vspace{1cm}
+
+{\Large
+Module : \textbf{Algorithmique et Programmation Python}
+}
+
+\vspace{5cm}
+
+\begin{flushleft} % alignement à gauche
+
+\textbf{Réalisé par :Safa Hamda}
+\vspace{0.5cm}
+
+\end{flushleft}
+
+\vfill % remplit l'espace vertical restant
+
+{\large Année universitaire : 2026--2027}
+
+\end{center}
+
+\end{titlepage}
+
+\chapter*{Remerciements}
+
+ \addcontentsline{toc}{chapter}{Remerciements} % Ajoute les remerciements à la table des matières
+{\Large 
+Nous tenons tout d'abord à exprimer notre profonde
+gratitude à toutes les personnes qui ont contribué,
+de près ou de loin, à la réalisation de ce travail.
+\vspace{1cm}
+
+Nous adressons nos sincères remerciements à
+l'ensemble du corps professoral de l'École Nationale
+des Technologies Avancées de Laâyoune, pour la
+qualité de la formation dispensée, leur disponibilité
+et leurs précieux conseils.
+\vspace{1cm}
+
+Nous tenons également à remercier nos collègues
+et camarades pour leur collaboration, leur esprit
+d'équipe et les échanges constructifs qui ont enrichi
+notre expérience d'apprentissage. 
+\vspace{1cm}
+
+
+Enfin, nous exprimons notre reconnaissance à toutes
+les personnes qui nous ont soutenus et encouragés
+durant la réalisation de ce travail. }
+
+\vspace{1cm}
+
+\begin{flushright}
+\textbf{Les étudiants}
+\end{flushright}
+
+\chapter*{Résumé}
+
+\addcontentsline{toc}{chapter}{Résumé}
+\large{
+Ce rapport présente les différents travaux pratiques
+réalisés dans le cadre du module M115 : Algorithmique
+et Programmation en langage Python, dispensé à
+l'École Nationale des Technologies Avancées de
+Laâyoune.
+\vspace{1 cm}
+
+L'objectif principal de ces travaux pratiques est de
+mettre en application les concepts fondamentaux de
+la programmation informatique, notamment les
+variables, les types de données, les structures
+conditionnelles, les boucles, les fonctions et les
+structures de données.
+\vspace{1 cm}
+
+À travers plusieurs exercices et applications
+pratiques, nous avons appris à concevoir, développer
+et tester des programmes en Python. Ces activités
+nous ont permis de renforcer notre logique
+algorithmique et notre capacité à résoudre des
+problèmes informatiques.
+\vspace{1 cm}
+
+Ce travail nous a également permis de développer
+des compétences pratiques en programmation et
+d'acquérir une première expérience dans la conception
+de solutions informatiques. }
+
+\vspace{0.8cm}
+
+\noindent\textbf{Mots-clés :} % noindent empêche l'indentation du paragraphe
+Python, Algorithmique, Programmation,
+Variables, Structures de données, Fonctions.
+
+
+
+
+% ===== SOMMAIRE & LISTE DES FIGURES =====
+\tableofcontents
+\listoffigures
+\newpage
+% ===== INTRODUCTION GÉNÉRALE =====
+
+\chapter{Introduction générale}
+
+\section{Contexte général}
+
+L'informatique occupe aujourd'hui une place
+essentielle dans différents domaines scientifiques,
+technologiques et industriels. La programmation
+informatique constitue l'une des compétences
+fondamentales permettant de concevoir et de
+développer des solutions adaptées aux problèmes
+rencontrés dans ces domaines.
+
+Dans ce contexte, l'apprentissage de l'algorithmique
+et des langages de programmation représente une
+étape importante dans la formation des futurs
+ingénieurs.
+
+\section{Présentation du module}
+
+Ce rapport s'inscrit dans le cadre du module
+M115 : Algorithmique et Programmation en langage
+Python, dispensé à l'École Nationale des Technologies
+Avancées de Laâyoune.
+
+Ce module vise à initier les étudiants aux concepts
+fondamentaux de l'algorithmique et à leur permettre
+de développer des programmes informatiques en
+utilisant le langage Python.
+
+\section{Objectifs des travaux pratiques}
+
+Les travaux pratiques ont pour objectif de mettre
+en application les notions théoriques étudiées
+pendant les séances de cours.
+
+Les principaux objectifs sont :
+
+\begin{itemize}
+    \item Comprendre les variables et les types de données.
+    \item Utiliser les structures conditionnelles.
+    \item Maîtriser les boucles et les instructions répétitives.
+    \item Manipuler les listes, les tuples et les dictionnaires.
+    \item Développer et utiliser des fonctions.
+    \item Résoudre des problèmes à l'aide de Python.
+\end{itemize}
+
+\section{Organisation du rapport}
+
+Ce rapport est organisé en plusieurs parties
+présentant les différents travaux pratiques réalisés
+dans le cadre du module.
+
+Chaque partie présente les objectifs du travail
+pratique, les notions abordées, les programmes
+développés ainsi que les résultats obtenus.
+
+Enfin, une conclusion générale permettra de
+présenter les compétences acquises et les
+principales difficultés rencontrées.
+\newpage
+
+
+\chapter{TP 1 : Les bases de la programmation en Python}
+
+\section{Présentation du TP 1}
+Ce premier travail pratique a pour objectif de mettre en application les notions fondamentales de la programmation en langage Python. Les exercices proposés permettent de découvrir l'environnement de développement, les instructions d'entrée et de sortie, la manipulation des variables, ainsi que les opérations arithmétiques de base.
+\subsection{Exercice 1 — Affichage} 
+ecrire un Algorithme qui affiche le message suivant: 
+      « Bienvenue à L’ENTA LAAYOUNE » 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+\subsection{Exercice 2 — variable} 
+Créer une variable contenant votre âge, puis afficher sa valeur. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex2.sol.png}
+\caption{Exécution de l'exercice 2}
+\end{figure}
+\subsection{Exercice 3 — Affectation} 
+Créer une variable a contenant une valeur entière. Affecter ensuite la valeur de a à une variable b. Afficher la valeur de b. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex3.sol.png}
+\caption{Exécution de l'exercice 3}
+\end{figure}
+\subsection{Exercice 4 — lecture d'un entier} 
+Écrire un Algorithme qui demande à l’utilisateur de saisir un nombre entier, puis affiche le nombre saisi. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.4.png}
+\caption{Code de l'exercice 4}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex4.sol.png}
+\caption{Exécution de l'exercice 4}
+\end{figure}
+\subsection{Exercice 5 — Lecture d’une chaîne de caractères } 
+Demander à l’utilisateur de saisir sa ville de résidence. Afficher ensuite le message : « Vous habitez à : … » où … représente la ville saisie. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.5.png}
+\caption{Code de l'exercice 5}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex5.sol.png}
+\caption{Exécution de l'exercice 5}
+\end{figure}
+\subsection{Exercice 6 — Informations personnelles} 
+Demander à l’utilisateur de saisir : • son prénom ; • son nom ; • son âge. Afficher ensuite une phrase récapitulative sous la forme : « Je m’appelle Prénom Nom et j’ai Âge ans. » 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.6.png}
+\caption{Code de l'exercice 6}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex6.sol.png}
+\caption{Exécution de l'exercice 6}
+\end{figure}
+\subsection{Exercice 7 — Permutation de deux variables} 
+Lire deux variables a et b au clavier. Permuter leurs valeurs. Afficher ensuite les nouvelles valeurs de a et de b. Exemple : Si l’utilisateur saisit : a = 10 b = 25 L’algorithme doit afficher après permutation : a = 25 b = 10 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.7.png}
+\caption{Code de l'exercice 7}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex7.sol.png}
+\caption{Exécution de l'exercice 7}
+\end{figure}
+\subsection{Exercice 8 — Opérations arithmétiques} 
+Lire deux nombres entiers x et y. Calculer et afficher : • la somme de x et y ; • la différence de x et y ; • le produit de x et y ; • le quotient de x par y ; • le reste de la division entière de x par y. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.8.png}
+\caption{Code de l'exercice 8}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex8.sol.png}
+\caption{Exécution de l'exercice 8}
+\end{figure}
+\subsection{Exercice 9 — Conversion de distance} 
+Demander à l’utilisateur de saisir une distance exprimée en kilomètres. Convertir cette distance en mètres. Afficher le résultat. Rappel : 1 km = 1000 m 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.9.png}
+\caption{Code de l'exercice 9}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex9.sol.png}
+\caption{Exécution de l'exercice 9}
+\end{figure}
+\subsection{Exercice 10 — Conversion de température} 
+Demander à l’utilisateur de saisir une température exprimée en degrés Celsius. Convertir cette température en degrés Fahrenheit. Utiliser la formule : Fahrenheit = 9/5 × Celsius + 32 Afficher la température obtenue. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.10.png}
+\caption{Code de l'exercice 10}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex10.sol.png}
+\caption{Exécution de l'exercice 10}
+\end{figure}
+\subsection{Exercice 11 — Rectangle} 
+Demander à l’utilisateur de saisir : • la longueur d’un rectangle ; • la largeur du rectangle. Calculer puis afficher : • l’aire du rectangle ; • le périmètre du rectangle. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.11.png}
+\caption{Code de l'exercice 11}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex11.sol.png}
+\caption{Exécution de l'exercice 11}
+\end{figure}
+\subsection{Exercice 12 — Calcul d'une moyenne} 
+Demander à l’utilisateur de saisir quatre nombres. Calculer puis afficher leur moyenne. Le résultat doit pouvoir être un nombre décimal. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.12.png}
+\caption{Code de l'exercice 12}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex12.sol.png}
+\caption{Exécution de l'exercice 12}
+\end{figure}
+\subsection{Exercice 13 — Calcul du prix à payer} 
+Un client achète plusieurs unités d’un produit. Demander à l’utilisateur : • la quantité achetée ; • le prix unitaire. Calculer le prix total. Le magasin accorde ensuite une réduction de 15 %. Calculer et afficher : • le prix total avant réduction ; • le montant de la réduction ; • le prix final à payer. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.13.png}
+\caption{Code de l'exercice 13}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex13.sol.png}
+\caption{Exécution de l'exercice 13}
+\end{figure}
+\subsection{Exercice 14 — Conversion de monnaie} 
+Demander à l’utilisateur : • un montant en dirhams marocains (MAD) ; • le taux de conversion MAD → EUR. Convertir le montant en euros. Afficher le résultat. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.14.png}
+\caption{Code de l'exercice 14}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp1.ex14.sol.png}
+\caption{Exécution de l'exercice 14}
+\end{figure}
+
+\section{Conclusion du TP 1}
+Ce premier travail pratique nous a permis de découvrir et de maîtriser les bases de la programmation en Python, notamment l'affichage des messages, la saisie des données au clavier, l'affectation, la permutation de variables et la réalisation de calculs et conversions simples. Ces exercices constituent une première étape essentielle dans l'apprentissage de l'algorithmique.
+
+\newpage
+\chapter{TP 2 : Les structures conditionnelles}
+
+\section{Présentation du TP 2}
+Ce deuxième travail pratique porte sur l'utilisation des structures conditionnelles (\texttt{if}, \texttt{elif}, \texttt{else}) en Python. L'objectif est d'apprendre à orienter l'exécution d'un programme en fonction de conditions logiques et de comparaisons, afin de traiter différents cas de figure.
+\subsection{Exercice 1} 
+Créer un programme Python permettant de lire la longueur et la largeur d’un rectangle, puis de déterminer s’il s’agit d’un carré ou d’un rectangle non carré. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+\subsection{Exercice 2} 
+Créer un programme Python permettant de lire un entier et d’afficher «Pair» s’il est pair, sinon «Impair».
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex2.sol.png}
+\caption{Exécution de l'exercice 2}
+\end{figure}
+\subsection{Exercice 3} 
+Créer un programme Python permettant de lire un nombre entier X et d’afficher sa valeur absolue sans utiliser la fonction abs(). 
+\begin{figure}[H]
+\includegraphics[width=0.9\textwidth]{tp2.3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex3.sol.png}
+\caption{Exécution de l'exercice 3}
+\end{figure}
+\subsection{Exercice 4} 
+Créer un programme Python permettant de lire l’âge d’une personne et d’afficher « Personne majeure » si son âge est supérieur ou égal à 18 ans. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.4.png}
+\caption{Code de l'exercice 4}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex4.sol.png}
+\caption{Exécution de l'exercice 4}
+\end{figure}
+\subsection{Exercice 5} 
+Créer un programme Python permettant de lire une note numérique et de vérifier si elle appartient à l’intervalle [0, 20], puis d’afficher un message approprié. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.5.png}
+\caption{Code de l'exercice 5}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex5.sol.png}
+\caption{Exécution de l'exercice 5}
+\end{figure}
+\subsection{Exercice 6} 
+Créer un programme Python permettant de lire deux entiers strictement positifs A et B, puis de déterminer si A est divisible par B. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.6.png}
+\caption{Code de l'exercice 6}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex6.sol.png}
+\caption{Exécution de l'exercice 6}
+\end{figure}
+\subsection{Exercice 7 } 
+Créer un programme Python permettant de lire les noms et les âges de trois personnes, puis d’afficher le nom de la personne la plus âgée. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.7.png}
+\caption{Code de l'exercice 7}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex7.sol.png}
+\caption{Exécution de l'exercice 7}
+\end{figure}
+\subsection{Exercice 8} 
+Créer un programme Python permettant de lire quatre entiers et d’afficher le plus grand. Utiliser uniquement deux variables pour stocker les valeurs lues et effectuer la comparaison. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.8.png}
+\caption{Code de l'exercice 8}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex8.sol.png}
+\caption{Exécution de l'exercice 8}
+\end{figure}
+\subsection{Exercice 9} 
+Créer un programme Python permettant de lire un caractère et de déterminer s’il s’agit d’une lettre majuscule, d’une lettre minuscule ou d’un autre caractère. Dans ce dernier cas, afficher « Autre caractère ». 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.9.png}
+\caption{Code de l'exercice 9}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex9.sol.png}
+\caption{Exécution de l'exercice 9}
+\end{figure}
+\subsection{Exercice 10} 
+Créer un programme Python permettant de lire une lettre de l’alphabet et d’indiquer s’il s’agit d’une voyelle ou d’une consonne. On supposera que l’utilisateur saisit une seule lettre. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.10.png}
+\caption{Code de l'exercice 10}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex10.sol.png}
+\caption{Exécution de l'exercice 10}
+\end{figure}
+\subsection{Exercice 11} 
+Créer un programme Python permettant de lire un entier compris entre 0 et 6 et d’afficher le jour correspondant, en considérant que 0 représente dimanche. Afficher un message d’erreur si la valeur est en dehors de cet intervalle. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.11.png}
+\caption{Code de l'exercice 11}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex11.sol.png}
+\caption{Exécution de l'exercice 11}
+\end{figure}
+\subsection{Exercice 12} 
+Créer un programme Python permettant de résoudre dans $\mathbb{R}$ l’équation $ax^2 + bx + c = 0$. Traiter les cas où a = 0, où le discriminant est positif, nul ou négatif. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{./tp2.12.png}
+\caption{Code de l'exercice 12}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp2.ex12.sol.png}
+\caption{Exécution de l'exercice 12}
+\end{figure}
+\section{Conclusion du TP 2}
+À travers ce travail pratique, nous avons appris à structurer nos programmes avec des instructions conditionnelles simples, imbriquées et multiples. Les exercices réalisés, allant de la vérification de parité à la résolution d'une équation du second degré, nous ont permis de renforcer notre logique décisionnelle.
+
+\newpage
+\chapter{TP 3 : Les boucles et les chaînes de caractères}
+
+\section{Présentation du TP 3}
+Ce troisième travail pratique est consacré aux structures répétitives (boucles \texttt{for} et \texttt{while}) ainsi qu'à la manipulation des chaînes de caractères. Il vise à automatiser les traitements répétitifs et à parcourir efficacement des séquences de données ou de texte.
+\subsection{Exercice 1 — Somme d'une série } 
+Lire un entier naturel N, puis calculer et afficher la somme des N premiers termes de la série :  S = 1 + 1/2 + 1/3 + … + 1/N. Vérifier que N est strictement positif. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+\subsection{Exercice 2   — puissance par multiplications successives} 
+Lire deux entiers naturels $X$ et $N$, puis calculer , $X^N$ en utilisant uniquement des multiplications successives. Ne pas utiliser l’opérateur **. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex2.sol.png}
+\caption{Exécution de l'exercice 2}
+\end{figure}
+\subsection{Exercice 3 — Nombre de chiffres} 
+Lire un entier et afficher le nombre de chiffres qui le composent. Le programme doit également fonctionner pour 0. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex3.sol.png}
+\caption{Exécution de l'exercice 3}
+\end{figure}
+\subsection{Exercice 4 — Nombre parfait} 
+Lire un entier positif et déterminer s’il est parfait. Un nombre est parfait lorsqu’il est égal à la somme de ses diviseurs positifs strictement inférieurs à lui. Exemple : 28 = 1 + 2 + 4 + 7 + 14. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.4.png}
+\caption{Code de l'exercice 4}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex4.sol.png}
+\caption{Exécution de l'exercice 4}
+\end{figure}
+\subsection{Exercice 5 — Table de multiplication} 
+Lire un entier N et afficher sa table de multiplication de 1 à 10, sous la forme : N × i = résultat. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.5.png}
+\caption{Code de l'exercice 5}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex5.sol.png}
+\caption{Exécution de l'exercice 5}
+\end{figure}
+\subsection{Exercice 6 — Inverser une chaîne} 
+Lire une chaîne de caractères, puis afficher cette chaîne dans l’ordre inverse en utilisant une boucle. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.6.png}
+\caption{Code de l'exercice 6}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex6.sol.png}
+\caption{Exécution de l'exercice 6}
+\end{figure}
+\subsection{Exercice 7 — Conversion en majuscules} 
+Lire une chaîne et construire une nouvelle chaîne dans laquelle toutes les lettres sont en majuscules. Utiliser une boucle et la méthode upper() caractère par caractère. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.7.png}
+\caption{Code de l'exercice 7}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex7.sol.png}
+\caption{Exécution de l'exercice 7}
+\end{figure}
+\subsection{Exercice 8 —  Fréquence d’un caractère } 
+Lire une chaîne et un caractère, puis compter et afficher le nombre d’occurrences de ce caractère dans la chaîne. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.8.png}
+\caption{Code de l'exercice 8}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex8.sol.png}
+\caption{Exécution de l'exercice 8}
+\end{figure}
+\subsection{Exercice 9 — Palindrome} 
+Lire une chaîne et déterminer si elle se lit de la même façon de gauche à droite et de droite à gauche. Ignorer les espaces et les différences entre majuscules et minuscules. Exemple : « Radar » est un palindrome.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.9.png}
+\caption{Code de l'exercice 9}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex9.sol.png}
+\caption{Exécution de l'exercice 9}
+\end{figure}
+\subsection{Exercice 10 — Nombre fort} 
+Lire un entier positif et vérifier s’il est égal à la somme des factorielles de ses chiffres. Exemple : 145 = 1! + 4! + 5! = 145. Calculer les factorielles à l’aide d’une boucle.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.10.png}
+\caption{Code de l'exercice 10}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex10.sol.png}
+\caption{Exécution de l'exercice 10}
+\end{figure}
+\subsection{Exercice 11 — triangle d'astérisques} 
+Lire un entier positif H et afficher un triangle de H lignes. Exemple pour H = 5 : * ** *** **** ***** 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.11.png}
+\caption{Code de l'exercice 11}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex11.sol.png}
+\caption{Exécution de l'exercice 11}
+\end{figure}
+\subsection{Exercice 13 — Nombre premiers} 
+Lire un entier N et afficher tous les nombres premiers compris entre 2 et N. Utiliser des boucles imbriquées pour tester les diviseurs de chaque nombre. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.13.png}
+\caption{Code de l'exercice 13}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex13.sol.png}
+\caption{Exécution de l'exercice 13}
+\end{figure}
+\subsection{Exercice 14 — Caractère unique} 
+Lire une chaîne et afficher ses caractères distincts, chacun une seule fois, en conservant leur ordre de première apparition. Exemple : « programmation » donne « programin ». 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.14.png}
+\caption{Code de l'exercice 14}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp3.ex14.sol.png}
+\caption{Exécution de l'exercice 14}
+\end{figure}
+\section{Conclusion du TP 3}
+Ce TP nous a permis de maîtriser l'utilisation des boucles pour effectuer des calculs itératifs (sommes, puissances, factorielles, nombres parfaits et premiers) et pour traiter des chaînes de caractères (inversion, mise en majuscules, comptage et recherche de palindromes).
+
+\newpage
+\chapter{TP 4 : Algorithmes avancés et boucles imbriquées}
+
+\section{Présentation du TP 4}
+Ce quatrième travail pratique a pour objectif d'approfondir la maîtrise des boucles imbriquées et de la résolution de problèmes algorithmiques plus complexes. Il aborde des applications classiques telles que l'affichage en grille, la compression de données et la recherche de motifs.
+\subsection{Exercice 1 — Nombre parfait } 
+Un nombre parfait, est un entier égal à la somme de ses diviseurs. Exemple : 6 = 1+2+3, est un nombre parfait. 1- Écrivez un programme Python qui demande un nombre entier positif à l'utilisateur et détermine s'il s'agit d'un nombre parfait. 2- Écrivez un programme qui recherche et affiche tous les nombres parfaits compris entre 1 et N
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+\subsection{Exercice 2   — Table de multiplication } 
+Écrivez un programme qui affiche la table de multiplication de 1 à 5 sous forme de grille alignée. Chaque ligne i et colonne j doit afficher le produit i x j.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.ex2.sol.png}
+\caption{Exécution de l'exercice 2}
+\end{figure}
+\subsection{Exercice 3 — Compression de caractères (Run-Length Encoding) } 
+Écrivez un programme qui compresse une chaîne de caractères en remplaçant les suites de caractères identiques par le caractère suivi de son nombre d'apparitions. • Résultat attendu : o Chaîne d'entrée : "aaabbcdddde" o Résultat affiché : "a3b2c1d4e1" • Indice : Utilisez une boucle pour parcourir les caractères et un compteur pour suivre combien de fois d'affilée le même caractère se répète avant de changer.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.ex3.sol.png}
+\caption{Exécution de l'exercice 3}
+\end{figure}
+\subsection{Exercice 4 — Recherche de sous-chaîne (Pattern Matching) } 
+Parcourir une chaîne principale et une sous-chaîne caractère par caractère à l'aide d'indices imbriqués, sans utiliser l’opérateur (in de Python). Écrivez un programme qui vérifie si un petit mot (le motif, ex: "thon") est présent à l'intérieur d'une chaîne plus grande (ex: "PYTHONIQUE"). Le programme doit afficher si le motif est trouvé et à quel endroit. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.4.png}
+\caption{Code de l'exercice 4}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.ex4.sol.png}
+\caption{Exécution de l'exercice 4}
+\end{figure}
+\subsection{Exercice 5 —  Nombres d'Armstrong } 
+Les nombres d'Armstrong (aussi appelés nombres narcissiques) sont un grand classique de la programmation. Ce sont des nombres qui sont égaux à la somme de leurs chiffres élevés à la puissance du nombre total de chiffres. Par exemple, 153 est un nombre d'Armstrong à 3 chiffres car : 13 + 53 + 33 = 1 + 125 + 27 = 153 3- Écrivez un programme Python qui demande un nombre entier positif à l'utilisateur et détermine s'il s'agit d'un nombre d'Armstrong. 4- Écrivez un programme qui recherche et affiche tous les nombres d'Armstrong compris entre 1 et N. 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.5.png}
+\caption{Code de l'exercice 5}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp4.ex5.sol.png}
+\caption{Exécution de l'exercice 5}
+\end{figure}
+\section{Conclusion du TP 4}
+La réalisation de ce travail pratique nous a permis de consolider notre capacité à concevoir des algorithmes plus élaborés. La mise en œuvre de la compression Run-Length Encoding, de la recherche de sous-chaînes et de la détection des nombres parfaits et d'Armstrong a considérablement renforcé notre rigueur logique.
+
+
+\newpage
+\chapter{TP 5 : Les structures de données en Python}
+
+\section{Présentation du TP 5}
+Ce cinquième travail pratique est dédié aux principales structures de données offertes par le langage Python : les listes, les tuples, les ensembles (\textit{sets}) et les dictionnaires. L'objectif est de savoir choisir et manipuler la structure la plus adaptée pour organiser, stocker et traiter des données, notamment dans des applications biomédicales.
+\section{TP 1 : Les listes}
+\subsection{Exercice 1 } 
+Gestion des températures. Un dispositif biomédical enregistre la température corporelle d'un patient pendant six heures. Les températures enregistrées sont : \texttt{temperatures = [36.8, 37.1, 37.5, 38.2, 37.9, 37.4]}.
+
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Afficher la liste des températures.
+    \item Afficher la première et la dernière température.
+    \item Afficher la température enregistrée à la troisième heure.
+    \item Ajouter une nouvelle température : 37.2.
+    \item Modifier la deuxième température par 37.0.
+    \item Supprimer la température 38.2.
+    \item Afficher le nombre de températures enregistrées.
+    \item Calculer la température moyenne.
+    \item Afficher la température maximale et minimale.
+    \item Afficher les températures supérieures à 37.5\,$^\circ$C.
+\end{enumerate} 
+\textbf{Code Python :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.ex1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+
+\subsection{Exercice 2 } 
+Un appareil de surveillance enregistre les fréquences cardiaques suivantes (en battements par minute) : frequences = [72, 75, 80, 78, 85, 90, 76, 82] 
+
+\textbf{Travail demandé :}
+\begin{enumerate}
+    \item Afficher toutes les fréquences. 
+    \item Ajouter une nouvelle mesure. 
+    \item Trier les fréquences par ordre croissant. 
+    \item Trier les fréquences par ordre décroissant. 
+    \item Compter le nombre de mesures égales à 80. 
+    \item Rechercher si la fréquence 90 existe dans la liste. 
+    \item Créer une nouvelle liste contenant uniquement les fréquences supérieures à 80. 
+    \item Calculer la moyenne des fréquences.
+\end{enumerate} 
+\textbf{Code Python :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.ex2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.ex2.sol.png}
+
+\caption{Exécution de l'exercice 2}
+\end{figure}
+
+
+\subsection{Exercice 3 } 
+Un laboratoire possède les équipements suivants : equip = ["ECG", "IRM", "Scanner", "Échographe", "Moniteur multiparamétrique"] 
+
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item afficher tous les équipements. 
+     \item Ajouter un équipement : "Défibrillateur". 
+     \item Supprimer "Scanner". 
+     \item Vérifier si "ECG" existe dans la liste. 
+     \item Afficher les équipements dont le nom contient plus de 8 caractères.
+     \item Afficher le nombre total d'équipements.
+     \item Copier la liste dans une nouvelle variable. 
+     \item Afficher les deux listes.
+\end{enumerate} 
+\textbf{Code Python :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.ex3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.ex3.sol.png}
+
+\caption{Exécution de l'exercice 3}
+\end{figure}
+
+\subsection{Exercice 4 } 
+On dispose de deux listes contenant les mesures de deux patients :
+
+\texttt{patient\_A = [36.8, 37.2, 37.0, 36.9]}
+
+\texttt{patient\_B = [37.1, 38.0, 37.5, 37.3]}
+
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Fusionner les deux listes. 
+     \item Calculer la moyenne des mesures des deux patients. 
+     \item Trouver la valeur maximale.
+     \item Trouver la valeur minimale.
+     \item Afficher les mesures supérieures à 37.5.
+     \item Créer une nouvelle liste contenant les mesures des deux patients triés par ordre croissant.  
+      
+\end{enumerate} 
+\textbf{Code Python :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.ex4.png}
+\caption{Code de l'exercice 4}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.ex4.sol.png}
+
+\caption{Exécution de l'exercice 4}
+\end{figure}
+
+\newpage
+\section{TP 2 :  Les tuples (Tuples) }
+\subsection{Exercice 1 } 
+Un système biomédical stocke les informations de base d'un patient dans un tuple : patient = ("P001", "Ahmed", 25, 1.75, 70.5) Les informations représentent respectivement : identifiant, nom, âge, taille et poids. 
+
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Afficher le tuple complet.
+     \item Afficher l'identifiant du patient. 
+     \item Afficher le nom du patient .
+     \item Afficher son âge. 
+     \item Afficher sa taille et son poids. 
+     \item Afficher le nombre d'éléments du tuple.
+     \item Vérifier si le nom "Ahmed" existe dans le tuple.
+     \item Essayer de modifier l'âge du patient. Que constatez-vous ? 
+\end{enumerate} 
+\textbf{Code Python :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp2.ex1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp2.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+
+\subsection{Exercice 2 } 
+Un appareil ECG retourne les informations suivantes : resultat = ("ECG001", "Patient A", 78, "Normal") 
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Décomposer le tuple dans quatre variables.
+     \item Afficher chaque variable séparément. 
+     \item Échanger les valeurs de deux variables en utilisant une affectation multiple. 
+     \item Créer un nouveau tuple contenant l'identifiant, la fréquence et le résultat. 
+     \item Concaténer ce nouveau tuple avec un autre tuple contenant la date de mesure. 
+\end{enumerate} 
+\textbf{Code Python :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp2.ex2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp2.ex2.sol.png}
+\caption{Exécution de l'exercice 2}
+\end{figure}
+
+
+
+\subsection{Exercice 3 } 
+Deux appareils mesurent la fréquence cardiaque d'un patient :
+\texttt{appareil\_1 = (72, 75, 78, 80)}
+\texttt{appareil\_2 = (74, 76, 79, 82)}
+\begin{enumerate}
+     \item Comparer les deux tuples. 
+     \item Créer un troisième tuple contenant toutes les mesures. 
+     \item Afficher les mesures de l'appareil 1 et de l'appareil 2 séparément. 
+     \item Calculer la moyenne des mesures de chaque appareil. 
+     \item Déterminer quel appareil possède la moyenne la plus élevée. 
+\end{enumerate} 
+\textbf{Code Python :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp2.ex3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp2.ex3.sol.png}
+\caption{Exécution de l'exercice 3}
+\end{figure}
+
+\newpage
+\section{TP 3 :   Les ensembles (Sets)  }
+\subsection{Exercice 1 } 
+Deux services hospitaliers suivent des patients : 
+\texttt{service\_A = {"P001", "P002", "P003", "P004", "P005"}}
+\texttt{service\_B = {"P003", "P004", "P006", "P007"}}
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Afficher les patients du service A. 
+     \item Afficher les patients du service B. 
+     \item Identifier les patients suivis par les deux services. 
+     \item Identifier les patients suivis uniquement par le service A. 
+     \item Identifier les patients suivis uniquement par le service B.
+     \item Identifier tous les patients suivis par au moins un des deux services. 
+     \item Calculer le nombre total de patients distincts. 
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp3.ex1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp3.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+
+\subsection{Exercice 2 } 
+Un système enregistre les identifiants des équipements utilisés dans un laboratoire : 
+ID = ["EQ001","EQ002", "EQ003","EQ002","EQ004","EQ001","EQ005", "EQ003"] 
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Convertir la liste en ensemble. 
+     \item Afficher les identifiants uniques. 
+     \item Déterminer le nombre d'identifiants uniques. 
+     \item Comparer le nombre d'éléments de la liste avec celui de l'ensemble
+     \item Identifier les identifiants apparaissant plusieurs fois. 
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp3.ex2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp3.ex2.sol.png}
+\caption{Exécution de l'exercice 2}
+\end{figure}
+
+
+\subsection{Exercice 3 } 
+Deux groupes d'étudiants maîtrisent certaines technologies : 
+\texttt{groupe\_A = {"Python", "C", "SQL", "Git"}}
+\texttt{groupe\_B = {"Python", "Java", "SQL", "Linux"}}
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Afficher les compétences communes. 
+     \item Afficher les compétences propres au groupe A. 
+     \item Afficher les compétences propres au groupe B. 
+     \item Afficher toutes les compétences disponibles. 
+     \item Vérifier si le groupe A possède toutes les compétences du groupe B. 
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp3.ex3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp3.ex3.sol.png}
+\caption{Exécution de l'exercice 3}
+\end{figure}
+
+\newpage
+\section{TP 4 :  Les dictionnaires (Dictionaries)  }
+\subsection{Exercice 1 } 
+Créer un dictionnaire représentant un patient avec les informations suivantes : 
+• Identifiant : P001 
+• Nom : Ahmed 
+• Âge : 25 
+• Taille : 1.75 m 
+• Poids : 70.5 kg 
+• Groupe sanguin : O+ 
+Exemple de départ :
+
+\begin{verbatim}
+patient = {
+    "id": "P001",
+    "nom": "Ahmed",
+    "age": 25,
+    "taille": 1.75,
+    "poids": 70.5,
+    "groupe_sanguin": "O+"
+}
+\end{verbatim}
+\begin{enumerate}
+     \item Afficher le dictionnaire complet. 
+     \item Afficher le nom du patient. 
+     \item Afficher son âge. 
+     \item Modifier son poids à 72.0. 
+     \item Ajouter une clé "sexe" avec la valeur "M". 
+     \item Supprimer la clé "taille". 
+     \item Afficher toutes les clés. 
+     \item Afficher toutes les valeurs. 
+     \item Parcourir le dictionnaire avec une boucle for. 
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp4.ex1.png}
+\caption{Code de l'exercice 1}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp4.ex1.sol.png}
+\caption{Exécution de l'exercice 1}
+\end{figure}
+
+\subsection{Exercice 2 } 
+Créer un dictionnaire contenant les équipements suivants et leur état : 
+equipements = {"ECG001": "Fonctionnel","IRM001": "En maintenance","SCN001": "Fonctionnel","ECH001": "Hors service"} 
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Afficher tous les équipements. 
+     \item Afficher l'état de l'équipement "IRM001".
+     \item Ajouter un nouvel équipement "DEF001" avec l'état "Fonctionnel".
+     \item Modifier l'état de "ECH001" en "En maintenance". 
+     \item Supprimer l'équipement "SCN001".
+     \item Afficher uniquement les équipements fonctionnels.
+     \item Compter le nombre total d'équipements. 
+     \item Compter le nombre d'équipements fonctionnels. 
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp4.ex2.png}
+\caption{Code de l'exercice 2}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp4.ex2.sol.png}
+\caption{Exécution de l'exercice 2}
+\end{figure}
+
+\subsection{Exercice 3 } 
+Un système de surveillance enregistre les constantes vitales d'un patient : 
+\begin{verbatim}
+constantes = {
+    "temperature": 37.2,
+    "frequence_cardiaque": 78,
+    "frequence_respiratoire": 16,
+    "saturation_oxygene": 98
+}
+\end{verbatim}
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item  Afficher toutes les constantes. 
+     \item Afficher la température. 
+     \item Modifier la fréquence cardiaque à 82.
+     \item  Ajouter une nouvelle constante : "pression\_arterielle". 
+     \item  Afficher toutes les clés et leurs valeurs. 
+     \item Calculer la moyenne des valeurs numériques du dictionnaire. 
+     \item Créer une liste contenant uniquement les noms des constantes. 
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp4.ex3.png}
+\caption{Code de l'exercice 3}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp4.ex3.sol.png}
+\caption{Exécution de l'exercice 3}
+\end{figure}
+
+\subsection{Exercice 4 } 
+Créer un dictionnaire contenant les informations de trois patients. Chaque patient est représenté par un dictionnaire. 
+patients = {    "P001": {        "nom": "Ahmed",        "age": 25,        "temperature": 37.1    },    "nom": "Sara",        "age": 30,        "temperature": 36.8    },    "P003": {       "P002": {         "nom": "Youssef",        "age": 40,        "temperature": 37.5    }} 
+\textbf{Travail demandé :}
+\begin{enumerate}
+     \item Afficher les informations de tous les patients. 
+     \item Afficher le nom du patient "P002". 
+     \item Afficher la température du patient "P003". 
+     \item Ajouter un quatrième patient. 
+     \item  Modifier l'âge du patient "P001". 
+     \item  Calculer la température moyenne des patients. 
+     \item Afficher les patients dont la température enregistrée est supérieure à 37.0. 
+     \item Afficher le nombre total de patients. 
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{tp5.tp4.ex4.png}
+\caption{Code de l'exercice 4}
+\end{figure}
+
+\clearpage
+
+\textbf{Exécution :}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{tp5.tp4.ex4.sol.png}
+\caption{Exécution de l'exercice 4}
+\end{figure}
+\section{Conclusion du TP 5}
+Ce dernier travail pratique nous a permis d'acquérir une solide maîtrise des collections en Python. Nous avons pu distinguer les propriétés de chaque structure (mutabilité des listes et dictionnaires, immuabilité des tuples, unicité des ensembles) et les exploiter pour gérer efficacement des données de patients, des mesures et des équipements.
+% ===== CONCLUSION GÉNÉRALE =====
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+
+Ce rapport a présenté les travaux pratiques réalisés dans le cadre du module M115 : Algorithmique et Programmation en langage Python, dispensé à l'École Nationale des Technologies Avancées de Laâyoune.
+
+L'objectif principal de ces travaux pratiques était de mettre en application les notions fondamentales de l'algorithmique et de la programmation, à travers la résolution de problèmes progressifs à l'aide du langage Python.
+
+Ces travaux pratiques nous ont permis de découvrir et de maîtriser les principales instructions du langage Python, notamment la saisie des données, l'affichage des résultats et la réalisation d'opérations arithmétiques. Les exercices proposés portaient sur des notions essentielles telles que les variables, les conditions, les boucles, ainsi que les structures de données (listes, tuples, ensembles et dictionnaires).
+
+Ces activités ont également contribué au développement de la logique algorithmique, de la capacité d'analyse et de la démarche de résolution de problèmes.
+
+En conclusion, ce travail constitue une première étape solide dans l'apprentissage de la programmation en Python. Les compétences acquises serviront de base pour aborder des notions plus avancées.
+\end{document}
