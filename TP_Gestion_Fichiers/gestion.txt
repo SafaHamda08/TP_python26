@@ -1,0 +1,3 @@
+ETUDIANTSa,age:19,note:16
+nom:ali,age:20,note:14
+nom:youssef,age:21,note:17
